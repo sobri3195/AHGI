@@ -1,0 +1,6 @@
+@echo off
+echo Stopping Chrome processes...
+call kill_chrome.bat
+
+echo Starting WhatsApp Bot...
+python whatsapp_bot_simple.py

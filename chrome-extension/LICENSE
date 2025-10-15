@@ -1,0 +1,51 @@
+MIT License
+
+Copyright (c) 2025 AI Health Guardian Indonesia (AHGI)
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+---
+
+ADDITIONAL TERMS FOR MEDICAL SOFTWARE:
+
+This software is designed to assist healthcare professionals in tuberculosis
+screening. It is NOT a replacement for professional medical diagnosis.
+
+DISCLAIMER:
+- This extension provides AI-assisted screening results as a supportive tool
+- All results should be confirmed with proper laboratory examinations
+- Healthcare professionals must use their clinical judgment
+- The developers are not liable for medical decisions based on this software
+- Users must comply with local healthcare regulations and data protection laws
+
+DATA PRIVACY:
+- All patient data must be handled according to local privacy regulations
+- Users are responsible for obtaining proper consent for data collection
+- Data transmission must comply with healthcare data protection standards
+- Integration with SATUSEHAT must follow Indonesian Ministry of Health guidelines
+
+MEDICAL DEVICE CLASSIFICATION:
+- This software is classified as a clinical decision support tool
+- Not approved as a standalone diagnostic device
+- Must be used by trained healthcare professionals only
+- Regular updates and validations required as per local regulations
+
+For questions about licensing or medical device compliance:
+Contact: legal@ahgi.id
+

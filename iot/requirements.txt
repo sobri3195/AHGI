@@ -1,0 +1,35 @@
+# AHGI IoT Backend Dependencies
+
+# Core Framework
+fastapi==0.104.1
+uvicorn[standard]==0.24.0
+pydantic==2.5.0
+pydantic-settings==2.1.0
+
+# Environment & Config
+python-dotenv==1.0.0
+
+# HTTP Client (for device simulator)
+requests==2.31.0
+aiohttp==3.9.1
+
+# Database (optional)
+sqlalchemy==2.0.23
+psycopg2-binary==2.9.9
+
+# IoT Communication
+paho-mqtt==1.6.1
+
+# Caching (optional)
+redis==5.0.1
+
+# Security & Auth
+python-jose[cryptography]==3.3.0
+passlib[bcrypt]==1.7.4
+
+# Utilities
+aiofiles==23.2.1
+websockets==12.0
+
+# Date & Time
+python-dateutil==2.8.2

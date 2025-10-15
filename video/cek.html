@@ -1,0 +1,963 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AHGI: 15 AI Modules + IoT + Chatbot for End-to-End TB Management</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Open Sans', sans-serif;
+            color: #F9FAFB;
+            overflow: hidden;
+        }
+        .slide {
+            width: 1280px;
+            min-height: 720px;
+            position: relative;
+            background-color: #007C91;
+            display: flex;
+            flex-direction: column;
+        }
+        .slide-content {
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            padding: 20px 30px;
+            z-index: 2;
+        }
+        .title {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 800;
+            font-size: 42px;
+            margin-bottom: 10px;
+            color: #F9FAFB;
+            position: relative;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        .title:after {
+            content: "";
+            position: absolute;
+            bottom: -8px;
+            left: 0;
+            width: 100px;
+            height: 4px;
+            background: linear-gradient(90deg, #FFD166, rgba(255, 209, 102, 0.3));
+        }
+        .subtitle {
+            font-size: 18px;
+            margin-bottom: 15px;
+            color: rgba(255, 255, 255, 0.9);
+            font-weight: 600;
+        }
+        .highlight {
+            color: #FFD166;
+            font-weight: 700;
+        }
+        .main-container {
+            display: flex;
+            gap: 20px;
+            flex-grow: 1;
+        }
+        .left-panel {
+            flex: 1.2;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        .right-panel {
+            flex: 0.8;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        .central-hub {
+            background: linear-gradient(135deg, rgba(255, 209, 102, 0.3) 0%, rgba(255, 209, 102, 0.1) 100%);
+            border-radius: 12px;
+            padding: 12px;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            border: 2px solid #FFD166;
+            margin-bottom: 12px;
+            box-shadow: 0 4px 15px rgba(255, 209, 102, 0.3);
+        }
+        .hub-title {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 22px;
+            font-weight: 800;
+            color: #FFD166;
+            margin-bottom: 8px;
+            text-align: center;
+            text-transform: uppercase;
+        }
+        .hub-icon {
+            font-size: 42px;
+            color: #FFD166;
+            margin-bottom: 8px;
+        }
+        .hub-description {
+            text-align: center;
+            font-size: 14px;
+            margin-bottom: 12px;
+            font-weight: 600;
+        }
+        .hub-features {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        .hub-feature {
+            background-color: rgba(255, 255, 255, 0.15);
+            border-radius: 8px;
+            padding: 6px 10px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            border-left: 3px solid #FFD166;
+        }
+        .hub-feature i {
+            color: #FFD166;
+            font-size: 14px;
+        }
+        .hub-feature span {
+            font-size: 12px;
+            font-weight: 700;
+        }
+        .modules-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+            margin-bottom: 12px;
+        }
+        .module-category {
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            padding: 10px;
+            border-left: 3px solid #FFD166;
+            height: 100%;
+            transition: transform 0.2s ease;
+        }
+        .module-category:hover {
+            transform: translateY(-3px);
+            background-color: rgba(255, 255, 255, 0.15);
+        }
+        .category-title {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 16px;
+            font-weight: 800;
+            color: #FFD166;
+            margin-bottom: 6px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            text-transform: uppercase;
+        }
+        .category-title i {
+            font-size: 14px;
+        }
+        .modules-list {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+        .module-item {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            background-color: rgba(255, 255, 255, 0.08);
+            border-radius: 6px;
+            padding: 4px 8px;
+            transition: all 0.2s ease;
+        }
+        .module-item:hover {
+            transform: translateX(5px);
+            background-color: rgba(255, 209, 102, 0.2);
+        }
+        .module-number {
+            background-color: #FFD166;
+            color: #007C91;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 11px;
+            flex-shrink: 0;
+        }
+        .module-name {
+            font-size: 13px;
+            font-weight: 700;
+        }
+        .iot-section {
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            padding: 10px;
+            margin-top: auto;
+            border-top: 2px solid rgba(255, 209, 102, 0.3);
+        }
+        .iot-title {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 16px;
+            font-weight: 800;
+            color: #FFD166;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            text-transform: uppercase;
+        }
+        .iot-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 8px;
+        }
+        .iot-item {
+            background-color: rgba(255, 255, 255, 0.08);
+            border-radius: 8px;
+            padding: 8px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.2s ease;
+        }
+        .iot-item:hover {
+            transform: translateY(-3px);
+            background-color: rgba(255, 209, 102, 0.15);
+            border-left: 3px solid #FFD166;
+        }
+        .iot-icon {
+            background-color: rgba(255, 209, 102, 0.2);
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+        .iot-icon i {
+            color: #FFD166;
+            font-size: 16px;
+        }
+        .iot-content {
+            flex-grow: 1;
+        }
+        .iot-name {
+            font-size: 13px;
+            font-weight: 700;
+            margin-bottom: 2px;
+        }
+        .iot-desc {
+            font-size: 11px;
+            color: rgba(255, 255, 255, 0.8);
+        }
+        .advantage-container {
+            background: linear-gradient(135deg, rgba(255, 209, 102, 0.2) 0%, rgba(255, 209, 102, 0.05) 100%);
+            border-radius: 10px;
+            padding: 10px;
+            margin-top: 12px;
+            border: 1px solid rgba(255, 209, 102, 0.3);
+        }
+        .advantage-title {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 16px;
+            font-weight: 800;
+            color: #FFD166;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            text-transform: uppercase;
+        }
+        .advantage-list {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 6px;
+        }
+        .advantage-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 6px;
+        }
+        .advantage-item i {
+            color: #FFD166;
+            margin-top: 2px;
+            flex-shrink: 0;
+            font-size: 12px;
+        }
+        .advantage-text {
+            font-size: 12px;
+            font-weight: 700;
+            line-height: 1.2;
+        }
+        .chart-container {
+            height: 160px;
+            width: 100%;
+            margin-bottom: 12px;
+        }
+        .chatbot-container {
+            background: linear-gradient(135deg, rgba(255, 209, 102, 0.25) 0%, rgba(255, 209, 102, 0.1) 100%);
+            border-radius: 12px;
+            padding: 12px;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            border: 2px solid rgba(255, 209, 102, 0.3);
+            margin-top: 12px;
+            box-shadow: 0 4px 15px rgba(255, 209, 102, 0.2);
+        }
+        .chatbot-title {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 18px;
+            font-weight: 800;
+            color: #FFD166;
+            margin-bottom: 8px;
+            text-align: center;
+            text-transform: uppercase;
+        }
+        .chatbot-icon {
+            font-size: 32px;
+            color: #FFD166;
+            margin-bottom: 8px;
+        }
+        .chatbot-platforms {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+        .chatbot-platform {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+            transition: transform 0.2s ease;
+        }
+        .chatbot-platform:hover {
+            transform: translateY(-3px);
+        }
+        .platform-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: rgba(255, 255, 255, 0.15);
+            border: 2px solid rgba(255, 209, 102, 0.3);
+            transition: all 0.2s ease;
+        }
+        .platform-icon:hover {
+            background-color: rgba(255, 209, 102, 0.2);
+            border-color: #FFD166;
+        }
+        .platform-icon i {
+            font-size: 20px;
+        }
+        .whatsapp {
+            color: #25D366;
+        }
+        .telegram {
+            color: #0088CC;
+        }
+        .facebook {
+            color: #1877F2;
+        }
+        .instagram {
+            color: #E4405F;
+        }
+        .platform-name {
+            font-size: 12px;
+            font-weight: 700;
+        }
+        .footer-note {
+            font-size: 12px;
+            text-align: center;
+            color: rgba(255, 255, 255, 0.7);
+            font-style: italic;
+            margin-top: 8px;
+            padding: 6px;
+            background-color: rgba(0, 0, 0, 0.2);
+            border-radius: 6px;
+        }
+        /* Improved layout with better module distribution */
+        .layout-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            grid-template-rows: auto 1fr;
+            gap: 20px;
+            height: 100%;
+        }
+        .center-section {
+            grid-column: 1 / -1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+        }
+        .left-section {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        .right-section {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        .enhanced-canvas-container {
+            height: 220px;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 12px;
+            padding: 15px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .enhanced-canvas-container::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at center, rgba(255, 209, 102, 0.15) 0%, rgba(0, 124, 145, 0.05) 70%);
+            z-index: 1;
+        }
+        #modulesChart {
+            position: relative;
+            z-index: 2;
+        }
+        .canvas-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 3;
+            pointer-events: none;
+        }
+        .canvas-center-text {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 800;
+            font-size: 20px;
+            color: #FFD166;
+            text-align: center;
+            text-transform: uppercase;
+            background: rgba(0, 124, 145, 0.8);
+            padding: 10px 20px;
+            border-radius: 30px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+            border: 2px solid rgba(255, 209, 102, 0.5);
+        }
+        /* Module distribution to all areas */
+        .module-distribution {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+        }
+        .distribution-node {
+            position: absolute;
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            background: rgba(255, 209, 102, 0.15);
+            border: 2px solid #FFD166;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+        .distribution-node:hover {
+            transform: scale(1.05);
+            background: rgba(255, 209, 102, 0.25);
+        }
+        .node-top {
+            top: 10px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        .node-right {
+            top: 50%;
+            right: 10px;
+            transform: translateY(-50%);
+        }
+        .node-bottom {
+            bottom: 10px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        .node-left {
+            top: 50%;
+            left: 10px;
+            transform: translateY(-50%);
+        }
+        .node-icon {
+            font-size: 24px;
+            color: #FFD166;
+            margin-bottom: 5px;
+        }
+        .node-title {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 14px;
+            font-weight: 700;
+            color: #FFD166;
+            margin-bottom: 2px;
+        }
+        .node-count {
+            font-size: 12px;
+            color: #F9FAFB;
+        }
+        .distribution-connector {
+            position: absolute;
+            background-color: #FFD166;
+            z-index: 0;
+        }
+        .connector-horizontal {
+            height: 3px;
+            width: 100px;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+        .connector-vertical {
+            width: 3px;
+            height: 100px;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+        .connector-diagonal-1 {
+            width: 3px;
+            height: 140px;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) rotate(45deg);
+        }
+        .connector-diagonal-2 {
+            width: 3px;
+            height: 140px;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) rotate(-45deg);
+        }
+        .layout-section {
+            padding: 15px;
+            border-radius: 12px;
+            background-color: rgba(255, 255, 255, 0.05);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+        .section-title {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 18px;
+            font-weight: 800;
+            color: #FFD166;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            text-transform: uppercase;
+        }
+        .section-title i {
+            font-size: 18px;
+        }
+        .section-content {
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="slide">
+        <div class="slide-content">
+            <h1 class="title">AHGI: 15 AI Modules + IoT + Chatbot</h1>
+            
+            <div class="subtitle">
+                <span class="highlight">End-to-End TB Management</span> — AI-powered ecosystem synchronized with SATUSEHAT
+            </div>
+            
+            <div class="layout-container">
+                <div class="center-section">
+                    <div class="central-hub">
+                        <i class="fas fa-server hub-icon"></i>
+                        <div class="hub-title">AHGI Admin Panel</div>
+                        <div class="hub-description">Central Integration Hub</div>
+                        <div class="hub-features">
+                            <div class="hub-feature">
+                                <i class="fas fa-sync-alt"></i>
+                                <span>SATUSEHAT Sync</span>
+                            </div>
+                            <div class="hub-feature">
+                                <i class="fas fa-chart-line"></i>
+                                <span>Real-time Analytics</span>
+                            </div>
+                            <div class="hub-feature">
+                                <i class="fas fa-shield-alt"></i>
+                                <span>Secure Data</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                   
+                    </div>
+                </div>
+                
+                <div class="left-section">
+                    <div class="layout-section">
+                        <div class="section-title">
+                            <i class="fas fa-robot"></i>15 AI Modules
+                        </div>
+                        <div class="section-content">
+                            <div class="modules-grid">
+                                <div class="module-category">
+                                    <div class="category-title">
+                                        <i class="fas fa-search"></i>Early Detection
+                                    </div>
+                                    <div class="modules-list">
+                                        <div class="module-item">
+                                            <div class="module-number">1</div>
+                                            <div class="module-name">AI Cough Analyzer</div>
+                                        </div>
+                                        <div class="module-item">
+                                            <div class="module-number">2</div>
+                                            <div class="module-name">AI Chest X-ray</div>
+                                        </div>
+                                        <div class="module-item">
+                                            <div class="module-number">3</div>
+                                            <div class="module-name">AI Breath Pattern</div>
+                                        </div>
+                                        <div class="module-item">
+                                            <div class="module-number">4</div>
+                                            <div class="module-name">AI Voice Biomarker</div>
+                                        </div>
+                                        <div class="module-item">
+                                            <div class="module-number">5</div>
+                                            <div class="module-name">Adaptive TB Questionnaire</div>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="module-category">
+                                    <div class="category-title">
+                                        <i class="fas fa-microscope"></i>Diagnosis
+                                    </div>
+                                    <div class="modules-list">
+                                        <div class="module-item">
+                                            <div class="module-number">6</div>
+                                            <div class="module-name">AI Sputum Image</div>
+                                        </div>
+                                        <div class="module-item">
+                                            <div class="module-number">7</div>
+                                            <div class="module-name">AI Lung Sound</div>
+                                        </div>
+                                        <div class="module-item">
+                                            <div class="module-number">8</div>
+                                            <div class="module-name">AI Clinical Decision</div>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="module-category">
+                                    <div class="category-title">
+                                        <i class="fas fa-pills"></i>Treatment
+                                    </div>
+                                    <div class="modules-list">
+                                        <div class="module-item">
+                                            <div class="module-number">9</div>
+                                            <div class="module-name">AI Adherence Tracker</div>
+                                        </div>
+                                        <div class="module-item">
+                                            <div class="module-number">10</div>
+                                            <div class="module-name">AI Side-Effect</div>
+                                        </div>
+                                        <div class="module-item">
+                                            <div class="module-number">11</div>
+                                            <div class="module-name">AI Nutrition & BMI</div>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="module-category">
+                                    <div class="category-title">
+                                        <i class="fas fa-chart-line"></i>Analytics
+                                    </div>
+                                    <div class="modules-list">
+                                        <div class="module-item">
+                                            <div class="module-number">12</div>
+                                            <div class="module-name">Environmental Risk</div>
+                                        </div>
+                                        <div class="module-item">
+                                            <div class="module-number">13</div>
+                                            <div class="module-name">Predictive Analytics</div>
+                                        </div>
+                                        <div class="module-item">
+                                            <div class="module-number">14</div>
+                                            <div class="module-name">AI Patient Behavior</div>
+                                        </div>
+                                        <div class="module-item">
+                                            <div class="module-number">15</div>
+                                            <div class="module-name">AI Chatbot</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="right-section">
+                    <div class="layout-section">
+                        <div class="section-title">
+                            <i class="fas fa-project-diagram"></i>Module Distribution
+                        </div>
+                        <div class="enhanced-canvas-container">
+                            <canvas id="modulesChart"></canvas>
+                         
+                        </div>
+                    </div>
+                    
+                    <div class="layout-section">
+                        <div class="section-title">
+                            <i class="fas fa-star"></i>AHGI Advantages
+                        </div>
+                        <div class="advantage-list">
+                            <div class="advantage-item">
+                                <i class="fas fa-check-circle"></i>
+                                <div class="advantage-text">First 15-AI integrated platform</div>
+                            </div>
+                            <div class="advantage-item">
+                                <i class="fas fa-check-circle"></i>
+                                <div class="advantage-text">Complete end-to-end solution</div>
+                            </div>
+                            <div class="advantage-item">
+                                <i class="fas fa-check-circle"></i>
+                                <div class="advantage-text">SATUSEHAT integration</div>
+                            </div>
+                            <div class="advantage-item">
+                                <i class="fas fa-check-circle"></i>
+                                <div class="advantage-text">Multimodal AI approach</div>
+                            </div>
+                            <div class="advantage-item">
+                                <i class="fas fa-check-circle"></i>
+                                <div class="advantage-text">Centralized Admin Panel</div>
+                            </div>
+                            <div class="advantage-item">
+                                <i class="fas fa-check-circle"></i>
+                                <div class="advantage-text">IoT ecosystem integration</div>
+                            </div>
+                            <div class="advantage-item">
+                                <i class="fas fa-check-circle"></i>
+                                <div class="advantage-text">Scalable architecture</div>
+                            </div>
+                            <div class="advantage-item">
+                                <i class="fas fa-check-circle"></i>
+                                <div class="advantage-text">Multi-platform chatbot</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="layout-section">
+                        <div class="section-title">
+                            <i class="fas fa-comments"></i>Chatbot Network
+                        </div>
+                        <div class="chatbot-platforms">
+                            <div class="chatbot-platform">
+                                <div class="platform-icon">
+                                    <i class="fab fa-whatsapp whatsapp"></i>
+                                </div>
+                                <div class="platform-name">WhatsApp</div>
+                            </div>
+                            <div class="chatbot-platform">
+                                <div class="platform-icon">
+                                    <i class="fab fa-telegram telegram"></i>
+                                </div>
+                                <div class="platform-name">Telegram</div>
+                            </div>
+                            <div class="chatbot-platform">
+                                <div class="platform-icon">
+                                    <i class="fab fa-facebook facebook"></i>
+                                </div>
+                                <div class="platform-name">Facebook</div>
+                            </div>
+                            <div class="chatbot-platform">
+                                <div class="platform-icon">
+                                    <i class="fab fa-instagram instagram"></i>
+                                </div>
+                                <div class="platform-name">Instagram</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="layout-section">
+                        <div class="section-title">
+                            <i class="fas fa-network-wired"></i>IoT Integration
+                        </div>
+                        <div class="iot-grid">
+                            <div class="iot-item">
+                                <div class="iot-icon">
+                                    <i class="fas fa-capsules"></i>
+                                </div>
+                                <div class="iot-content">
+                                    <div class="iot-name">Smart Pillbox</div>
+                                    <div class="iot-desc">Real-time tracking</div>
+                                </div>
+                            </div>
+                            <div class="iot-item">
+                                <div class="iot-icon">
+                                    <i class="fas fa-qrcode"></i>
+                                </div>
+                                <div class="iot-content">
+                                    <div class="iot-name">Sputum Tracker</div>
+                                    <div class="iot-desc">QR/NFC logistics</div>
+                                </div>
+                            </div>
+                            <div class="iot-item">
+                                <div class="iot-icon">
+                                    <i class="fas fa-stethoscope"></i>
+                                </div>
+                                <div class="iot-content">
+                                    <div class="iot-name">Digital Stethoscope</div>
+                                    <div class="iot-desc">Lung sound analysis</div>
+                                </div>
+                            </div>
+                            <div class="iot-item">
+                                <div class="iot-icon">
+                                    <i class="fas fa-booth"></i>
+                                </div>
+                                <div class="iot-content">
+                                    <div class="iot-name">AI Screening Booths</div>
+                                    <div class="iot-desc">Public self-screening</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-note">
+                All modules connect through AHGI Admin Panel — fully interoperable with SATUSEHAT (FHIR API standard)
+            </div>
+        </div>
+    </div>
+ <script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Contoh data dinamis (bisa diambil dari API, JSON, atau form input)
+    const moduleLabels = [
+        'Early Detection (5)',
+        'Diagnosis (3)',
+        'Treatment (3)',
+        'Analytics (4)',
+        'Prediction (2)',
+        'Prevention (4)'
+    ];
+
+    const moduleData = [5, 3, 3, 4, 2, 4];
+
+    const ctx = document.getElementById('modulesChart').getContext('2d');
+
+    // Jika chart sudah ada, hancurkan dulu agar bisa di-refresh tanpa error
+    if (window.modulesChartInstance) {
+        window.modulesChartInstance.destroy();
+    }
+
+    window.modulesChartInstance = new Chart(ctx, {
+        type: 'radar',
+        data: {
+            labels: moduleLabels,
+            datasets: [{
+                label: 'AI Modules Distribution',
+                data: moduleData,
+                backgroundColor: 'rgba(255, 209, 102, 0.4)',
+                borderColor: '#FFD166',
+                borderWidth: 3,
+                pointBackgroundColor: '#FFD166',
+                pointBorderColor: '#fff',
+                pointHoverBackgroundColor: '#fff',
+                pointHoverBorderColor: '#FFD166',
+                pointRadius: 5,
+                pointHoverRadius: 7
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            scales: {
+                r: {
+                    angleLines: {
+                        color: 'rgba(255, 255, 255, 0.5)'
+                    },
+                    grid: {
+                        color: 'rgba(255, 255, 255, 0.2)'
+                    },
+                    pointLabels: {
+                        color: '#F9FAFB',
+                        font: {
+                            size: 12,
+                            family: "'Montserrat', sans-serif",
+                            weight: 'bold'
+                        }
+                    },
+                    ticks: {
+                        display: false,
+                        backdropColor: 'transparent'
+                    }
+                }
+            },
+            plugins: {
+                legend: {
+                    display: true,
+                    labels: {
+                        color: '#F9FAFB',
+                        font: {
+                            family: "'Montserrat', sans-serif",
+                            size: 13
+                        }
+                    }
+                },
+                tooltip: {
+                    enabled: true,
+                    backgroundColor: 'rgba(0,0,0,0.7)',
+                    titleFont: { size: 14, weight: 'bold' },
+                    bodyFont: { size: 13 }
+                }
+            }
+        }
+    });
+});
+</script>
+
+</body>
+</html>

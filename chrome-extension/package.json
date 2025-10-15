@@ -1,0 +1,34 @@
+{
+  "name": "ahgi-quickscreen",
+  "version": "1.0.0",
+  "description": "Chrome Extension untuk screening TB cepat dengan AI analysis",
+  "main": "background/background.js",
+  "scripts": {
+    "build": "node scripts/build.js",
+    "zip": "node scripts/zip.js",
+    "dev": "echo 'Load extension in Chrome at chrome://extensions/'",
+    "lint": "eslint .",
+    "test": "echo 'No tests specified yet'"
+  },
+  "keywords": [
+    "tuberculosis",
+    "TB",
+    "screening",
+    "healthcare",
+    "AI",
+    "medical",
+    "AHGI",
+    "indonesia"
+  ],
+  "author": "AI Health Guardian Indonesia (AHGI)",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ahgi/chrome-extension.git"
+  },
+  "devDependencies": {
+    "archiver": "^6.0.1",
+    "eslint": "^8.50.0"
+  }
+}
+

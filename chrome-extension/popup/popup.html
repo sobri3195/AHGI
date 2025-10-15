@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AHGI QuickScreen</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="container">
+    <!-- Header -->
+    <header class="header">
+      <div class="logo-section">
+        <img src="../icons/icon48.png" alt="AHGI Logo" class="logo">
+        <h1>AHGI QuickScreen</h1>
+      </div>
+      <div class="sync-status" id="syncStatus">
+        <span class="status-dot"></span>
+        <span class="status-text">Ready</span>
+      </div>
+    </header>
+
+    <!-- Mini Dashboard -->
+    <section class="dashboard-mini">
+      <div class="stat-card">
+        <div class="stat-value" id="activePatients">0</div>
+        <div class="stat-label">Active Patients</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value" id="adherenceRate">0%</div>
+        <div class="stat-label">Adherence Rate</div>
+      </div>
+      <div class="stat-card urgent">
+        <div class="stat-value" id="highRiskCases">0</div>
+        <div class="stat-label">High Risk Cases</div>
+      </div>
+    </section>
+
+    <!-- Tabs -->
+    <div class="tabs">
+      <button class="tab-btn active" data-tab="upload">Upload</button>
+      <button class="tab-btn" data-tab="questionnaire">Kuesioner</button>
+      <button class="tab-btn" data-tab="results">Results</button>
+    </div>
+
+    <!-- Tab Content: Upload -->
+    <div class="tab-content active" id="upload-tab">
+      <div class="upload-section">
+        <div class="upload-card">
+          <div class="upload-icon">🎤</div>
+          <h3>Cough Audio</h3>
+          <input type="file" id="coughAudio" accept="audio/*" hidden>
+          <button class="upload-btn" onclick="document.getElementById('coughAudio').click()">
+            Upload Audio
+          </button>
+          <div class="upload-status" id="coughStatus"></div>
+        </div>
+
+        <div class="upload-card">
+          <div class="upload-icon">📷</div>
+          <h3>Chest X-Ray</h3>
+          <input type="file" id="chestXray" accept="image/*" hidden>
+          <button class="upload-btn" onclick="document.getElementById('chestXray').click()">
+            Upload X-Ray
+          </button>
+          <div class="upload-status" id="xrayStatus"></div>
+        </div>
+      </div>
+
+      <div class="patient-info">
+        <input type="text" id="patientId" placeholder="Patient ID" class="input-field">
+        <input type="text" id="patientName" placeholder="Nama Pasien" class="input-field">
+      </div>
+
+      <button class="analyze-btn" id="analyzeBtn">
+        🔍 Analyze dengan AI
+      </button>
+    </div>
+
+    <!-- Tab Content: Questionnaire -->
+    <div class="tab-content" id="questionnaire-tab">
+      <div class="questionnaire-form">
+        <h3>TB Screening Questionnaire</h3>
+        
+        <div class="question">
+          <label>Batuk lebih dari 2 minggu?</label>
+          <div class="radio-group">
+            <label><input type="radio" name="cough" value="yes"> Ya</label>
+            <label><input type="radio" name="cough" value="no"> Tidak</label>
+          </div>
+        </div>
+
+        <div class="question">
+          <label>Demam/Keringat malam?</label>
+          <div class="radio-group">
+            <label><input type="radio" name="fever" value="yes"> Ya</label>
+            <label><input type="radio" name="fever" value="no"> Tidak</label>
+          </div>
+        </div>
+
+        <div class="question">
+          <label>Penurunan berat badan?</label>
+          <div class="radio-group">
+            <label><input type="radio" name="weight" value="yes"> Ya</label>
+            <label><input type="radio" name="weight" value="no"> Tidak</label>
+          </div>
+        </div>
+
+        <div class="question">
+          <label>Kontak dengan pasien TB?</label>
+          <div class="radio-group">
+            <label><input type="radio" name="contact" value="yes"> Ya</label>
+            <label><input type="radio" name="contact" value="no"> Tidak</label>
+          </div>
+        </div>
+
+        <div class="question">
+          <label>Riwayat TB sebelumnya?</label>
+          <div class="radio-group">
+            <label><input type="radio" name="history" value="yes"> Ya</label>
+            <label><input type="radio" name="history" value="no"> Tidak</label>
+          </div>
+        </div>
+
+        <button class="analyze-btn" id="submitQuestionnaire">
+          Submit Kuesioner
+        </button>
+      </div>
+    </div>
+
+    <!-- Tab Content: Results -->
+    <div class="tab-content" id="results-tab">
+      <div class="results-container" id="resultsContainer">
+        <div class="empty-state">
+          <p>Belum ada hasil analisis</p>
+          <small>Upload data pasien untuk melihat hasil</small>
+        </div>
+      </div>
+    </div>
+
+    <!-- Notifications Panel -->
+    <div class="notifications" id="notificationsPanel">
+      <div class="notifications-header">
+        <h3>Notifications</h3>
+        <button class="close-btn" id="closeNotifications">×</button>
+      </div>
+      <div class="notifications-list" id="notificationsList">
+        <!-- Notifications will be injected here -->
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <button class="footer-btn" id="settingsBtn">⚙️ Settings</button>
+      <button class="footer-btn" id="notificationsBtn">
+        🔔 Notifications
+        <span class="badge" id="notificationBadge">0</span>
+      </button>
+      <button class="footer-btn" id="syncBtn">🔄 Sync</button>
+    </footer>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
+

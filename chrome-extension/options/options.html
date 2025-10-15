@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AHGI QuickScreen Settings</title>
+  <link rel="stylesheet" href="options.css">
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <h1>⚙️ AHGI QuickScreen Settings</h1>
+      <p>Configure your extension preferences</p>
+    </header>
+
+    <main class="content">
+      <!-- API Configuration -->
+      <section class="settings-section">
+        <h2>🔌 API Configuration</h2>
+        
+        <div class="form-group">
+          <label for="apiEndpoint">Backend API Endpoint</label>
+          <input 
+            type="url" 
+            id="apiEndpoint" 
+            placeholder="http://localhost:3000/api"
+            class="input-field"
+          >
+          <small>URL endpoint untuk backend AHGI API</small>
+        </div>
+
+        <div class="form-group">
+          <label for="authToken">Authentication Token</label>
+          <input 
+            type="password" 
+            id="authToken" 
+            placeholder="Enter your auth token"
+            class="input-field"
+          >
+          <small>Token untuk autentikasi dengan backend API</small>
+        </div>
+
+        <button id="testConnection" class="btn-secondary">🔍 Test Connection</button>
+        <span id="connectionStatus" class="status-text"></span>
+      </section>
+
+      <!-- SATUSEHAT Integration -->
+      <section class="settings-section">
+        <h2>🏥 SATUSEHAT Integration</h2>
+        
+        <div class="form-group">
+          <label class="checkbox-label">
+            <input type="checkbox" id="satusehatEnabled">
+            <span>Enable SATUSEHAT Integration</span>
+          </label>
+          <small>Otomatis sync data ke sistem SATUSEHAT Kemkes</small>
+        </div>
+
+        <div class="form-group" id="satusehatConfig" style="display: none;">
+          <label for="satusehatToken">SATUSEHAT Token</label>
+          <input 
+            type="password" 
+            id="satusehatToken" 
+            placeholder="SATUSEHAT access token"
+            class="input-field"
+          >
+          
+          <label for="organizationId" style="margin-top: 12px;">Organization ID</label>
+          <input 
+            type="text" 
+            id="organizationId" 
+            placeholder="e.g., ORG-12345"
+            class="input-field"
+          >
+        </div>
+      </section>
+
+      <!-- Sync Settings -->
+      <section class="settings-section">
+        <h2>🔄 Synchronization</h2>
+        
+        <div class="form-group">
+          <label class="checkbox-label">
+            <input type="checkbox" id="autoSync">
+            <span>Enable Automatic Sync</span>
+          </label>
+          <small>Sinkronisasi data otomatis ke server</small>
+        </div>
+
+        <div class="form-group">
+          <label for="syncInterval">Sync Interval</label>
+          <select id="syncInterval" class="input-field">
+            <option value="15">Every 15 minutes</option>
+            <option value="30" selected>Every 30 minutes</option>
+            <option value="60">Every hour</option>
+            <option value="120">Every 2 hours</option>
+          </select>
+        </div>
+      </section>
+
+      <!-- Notifications -->
+      <section class="settings-section">
+        <h2>🔔 Notifications</h2>
+        
+        <div class="form-group">
+          <label class="checkbox-label">
+            <input type="checkbox" id="notificationsEnabled">
+            <span>Enable Notifications</span>
+          </label>
+          <small>Tampilkan notifikasi browser untuk alerts</small>
+        </div>
+
+        <div class="form-group">
+          <label class="checkbox-label">
+            <input type="checkbox" id="highRiskAlerts">
+            <span>High Risk Case Alerts</span>
+          </label>
+          <small>Notifikasi khusus untuk kasus berisiko tinggi</small>
+        </div>
+
+        <div class="form-group">
+          <label class="checkbox-label">
+            <input type="checkbox" id="soundAlerts">
+            <span>Sound Alerts</span>
+          </label>
+          <small>Suara notifikasi untuk alerts penting</small>
+        </div>
+      </section>
+
+      <!-- Data Management -->
+      <section class="settings-section">
+        <h2>💾 Data Management</h2>
+        
+        <div class="form-group">
+          <label for="storageLimit">Local Storage Limit</label>
+          <select id="storageLimit" class="input-field">
+            <option value="20">20 results</option>
+            <option value="50" selected>50 results</option>
+            <option value="100">100 results</option>
+          </select>
+          <small>Maksimal hasil screening yang disimpan lokal</small>
+        </div>
+
+        <div class="form-group">
+          <button id="exportData" class="btn-secondary">📤 Export Data</button>
+          <button id="clearData" class="btn-danger">🗑️ Clear All Data</button>
+        </div>
+      </section>
+
+      <!-- About -->
+      <section class="settings-section">
+        <h2>ℹ️ About</h2>
+        
+        <div class="about-info">
+          <p><strong>Version:</strong> <span id="version">1.0.0</span></p>
+          <p><strong>Developer:</strong> AI Health Guardian Indonesia (AHGI)</p>
+          <p><strong>Support:</strong> support@ahgi.id</p>
+          <p><strong>Documentation:</strong> <a href="https://docs.ahgi.id" target="_blank">docs.ahgi.id</a></p>
+        </div>
+
+        <div class="form-group">
+          <button id="resetSettings" class="btn-secondary">🔄 Reset to Defaults</button>
+        </div>
+      </section>
+
+      <!-- Save Button -->
+      <div class="save-section">
+        <button id="saveSettings" class="btn-primary">💾 Save Settings</button>
+        <span id="saveStatus" class="status-text"></span>
+      </div>
+    </main>
+  </div>
+
+  <script src="options.js"></script>
+</body>
+</html>
+

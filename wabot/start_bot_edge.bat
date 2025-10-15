@@ -1,0 +1,6 @@
+@echo off
+echo Stopping browser processes...
+call kill_browsers.bat
+
+echo Starting WhatsApp Bot...
+python whatsapp_bot_edge.py

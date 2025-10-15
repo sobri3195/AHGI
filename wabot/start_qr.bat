@@ -1,0 +1,3 @@
+@echo off
+echo Starting WhatsApp QR Scanner...
+python whatsapp_bot_qr.py
