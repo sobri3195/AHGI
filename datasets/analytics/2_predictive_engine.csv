@@ -1,0 +1,6 @@
+patient_id,prediction_date,treatment_success_prob,relapse_risk,complication_risk,recovery_time_est,mortality_risk,drug_resistance_risk
+P001,2024-01-01,85,15,20,6,10,5
+P002,2024-01-01,95,5,5,3,2,1
+P003,2024-01-02,75,25,30,8,15,20
+P004,2024-01-02,80,20,25,7,12,10
+P005,2024-01-03,90,10,10,4,5,2

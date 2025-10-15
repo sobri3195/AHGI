@@ -1,0 +1,6 @@
+sample_id,patient_id,collection_date,sample_quality,bacilli_count,culture_result,resistance_pattern,sample_type,processing_method,diagnosis_confirmed
+SP001,P001,2024-01-01,Good,High,Positive,Sensitive,Morning,LED Microscopy,TB Positive
+SP002,P002,2024-01-01,Fair,None,Negative,NA,Spot,Conventional,TB Negative
+SP003,P003,2024-01-02,Good,High,Positive,MDR,Morning,GeneXpert,TB Positive
+SP004,P004,2024-01-02,Good,Medium,Positive,Sensitive,Morning,LED Microscopy,TB Positive
+SP005,P005,2024-01-03,Good,None,Negative,NA,Spot,Conventional,TB Negative

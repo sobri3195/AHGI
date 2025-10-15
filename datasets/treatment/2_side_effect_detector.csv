@@ -1,0 +1,6 @@
+report_id,patient_id,date,side_effect_type,severity,onset_time,duration,intervention_needed,medication_adjusted,outcome
+SE001,P001,2024-01-01,Nausea,Mild,Morning,2 hours,No,No,Resolved
+SE002,P002,2024-01-01,None,None,NA,NA,No,No,NA
+SE003,P003,2024-01-02,Hepatotoxicity,Severe,Afternoon,24 hours,Yes,Yes,Managed
+SE004,P004,2024-01-02,Rash,Moderate,Evening,12 hours,Yes,No,Improving
+SE005,P005,2024-01-03,None,None,NA,NA,No,No,NA

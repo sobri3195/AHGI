@@ -1,0 +1,6 @@
+recording_id,patient_id,recording_date,lung_zone,breath_sounds,adventitious_sounds,sound_intensity,sound_duration,recording_quality,diagnosis_confirmed
+LS001,P001,2024-01-01,Upper Right,Bronchial,Crackles,High,5.5,Good,TB Positive
+LS002,P002,2024-01-01,Lower Left,Vesicular,None,Normal,4.2,Good,TB Negative
+LS003,P003,2024-01-02,Both Upper,Bronchial,Wheezes,High,6.0,Good,TB Positive
+LS004,P004,2024-01-02,Right Middle,Bronchial,Crackles,Medium,4.8,Good,TB Positive
+LS005,P005,2024-01-03,Lower Right,Vesicular,None,Normal,4.0,Good,TB Negative

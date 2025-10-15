@@ -1,0 +1,6 @@
+interaction_id,patient_id,timestamp,query_type,response_type,satisfaction_score,query_resolved,follow_up_needed,interaction_duration
+CH001,P001,2024-01-01 08:00:00,Medication Query,Information,4,Yes,No,2.5
+CH002,P002,2024-01-01 09:30:00,Side Effects,Support,5,Yes,No,3.0
+CH003,P003,2024-01-02 10:15:00,Appointment,Scheduling,3,No,Yes,4.5
+CH004,P004,2024-01-02 14:00:00,Symptoms,Medical Advice,4,Yes,Yes,5.0
+CH005,P005,2024-01-03 11:30:00,Diet Query,Information,5,Yes,No,2.0

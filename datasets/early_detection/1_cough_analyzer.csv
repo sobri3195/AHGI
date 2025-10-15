@@ -1,0 +1,6 @@
+timestamp,patient_id,cough_pattern,cough_frequency,cough_duration,cough_intensity,cough_type,sputum_presence,time_of_day,symptoms_duration,diagnosis_confirmed
+2024-01-01 08:30:00,P001,Productive,12,3.5,High,Wet,Yes,Morning,14,TB Positive
+2024-01-01 09:15:00,P002,Dry,8,2.1,Medium,Dry,No,Evening,7,TB Negative
+2024-01-02 10:00:00,P003,Mixed,15,4.2,High,Mixed,Yes,Night,21,TB Positive
+2024-01-02 14:20:00,P004,Productive,10,2.8,Medium,Wet,Yes,Afternoon,10,TB Positive
+2024-01-03 11:45:00,P005,Dry,5,1.5,Low,Dry,No,Morning,5,TB Negative

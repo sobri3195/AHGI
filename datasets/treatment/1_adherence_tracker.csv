@@ -1,0 +1,6 @@
+patient_id,date,medication_taken,time_compliance,missed_doses,side_effects,adherence_score,support_contact,next_appointment,treatment_phase
+P001,2024-01-01,Yes,On Time,0,Mild,100,Yes,2024-01-15,Intensive
+P002,2024-01-01,Yes,Delayed,1,None,90,No,2024-01-15,Continuation
+P003,2024-01-02,No,Missed,2,Moderate,70,Yes,2024-01-16,Intensive
+P004,2024-01-02,Yes,On Time,0,Mild,100,Yes,2024-01-16,Intensive
+P005,2024-01-03,Yes,On Time,0,None,100,No,2024-01-17,Continuation

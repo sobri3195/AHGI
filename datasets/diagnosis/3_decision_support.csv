@@ -1,0 +1,6 @@
+case_id,patient_id,assessment_date,symptoms_score,radiology_score,lab_score,clinical_features,risk_factors,diagnostic_confidence,final_decision
+DS001,P001,2024-01-01,8,9,7,Typical,High,95,TB Confirmed
+DS002,P002,2024-01-01,3,2,1,Atypical,Low,15,TB Excluded
+DS003,P003,2024-01-02,9,8,8,Typical,High,92,TB Confirmed
+DS004,P004,2024-01-02,7,6,7,Typical,Medium,85,TB Confirmed
+DS005,P005,2024-01-03,2,2,2,Atypical,Low,12,TB Excluded

@@ -1,0 +1,6 @@
+timestamp,patient_id,breathing_rate,breath_depth,breath_sound,wheeze_presence,crackles,breath_pattern,oxygen_saturation,respiratory_effort,diagnosis_confirmed
+2024-01-01 08:00:00,P001,24,Shallow,Bronchial,Yes,Coarse,Irregular,94,Increased,TB Positive
+2024-01-01 09:30:00,P002,18,Normal,Vesicular,No,None,Regular,98,Normal,TB Negative
+2024-01-02 10:15:00,P003,26,Shallow,Bronchial,Yes,Fine,Irregular,93,Increased,TB Positive
+2024-01-02 14:00:00,P004,22,Normal,Bronchial,No,Coarse,Regular,95,Mild,TB Positive
+2024-01-03 11:30:00,P005,16,Normal,Vesicular,No,None,Regular,99,Normal,TB Negative

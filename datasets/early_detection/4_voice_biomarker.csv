@@ -1,0 +1,6 @@
+timestamp,patient_id,voice_sample_id,voice_quality,pitch_variation,amplitude,frequency_range,cough_sound_present,breathiness,vocal_fatigue,diagnosis_confirmed
+2024-01-01 08:15:00,P001,V001,Hoarse,High,Reduced,Limited,Yes,Severe,Yes,TB Positive
+2024-01-01 09:45:00,P002,V002,Normal,Normal,Normal,Full,No,None,No,TB Negative
+2024-01-02 10:30:00,P003,V003,Weak,Low,Reduced,Limited,Yes,Moderate,Yes,TB Positive
+2024-01-02 14:15:00,P004,V004,Hoarse,Medium,Reduced,Moderate,Yes,Mild,Yes,TB Positive
+2024-01-03 11:45:00,P005,V005,Normal,Normal,Normal,Full,No,None,No,TB Negative

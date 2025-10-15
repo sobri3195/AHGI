@@ -1,0 +1,6 @@
+patient_id,assessment_date,weight,bmi,appetite_level,protein_intake,calorie_intake,micronutrient_status,dietary_restrictions,nutrition_score
+P001,2024-01-01,45,17.5,Poor,Low,1200,Deficient,None,4
+P002,2024-01-01,65,23.5,Good,Adequate,2000,Normal,None,8
+P003,2024-01-02,50,19.2,Fair,Medium,1500,Low,Dairy,6
+P004,2024-01-02,48,18.5,Poor,Low,1300,Deficient,None,5
+P005,2024-01-03,70,24.5,Good,High,2200,Normal,None,9

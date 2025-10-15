@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AHGI Data Import & Analysis</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        .upload-area {
+            border: 2px dashed #ccc;
+            border-radius: 10px;
+            padding: 20px;
+            text-align: center;
+            background: #f8f9fa;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        .upload-area:hover {
+            border-color: #0d6efd;
+            background: #e9ecef;
+        }
+        .result-card {
+            transition: all 0.3s;
+        }
+        .result-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+        <div class="container">
+            <a class="navbar-brand" href="#">
+                <i class="fas fa-hospital-user me-2"></i>
+                AHGI Data Analysis
+            </a>
+        </div>
+    </nav>
+
+    <div class="container my-5">
+        <div class="row">
+            <div class="col-md-8 mx-auto">
+                <!-- Upload Section -->
+                <div class="card mb-4">
+                    <div class="card-body">
+                        <h5 class="card-title mb-4">
+                            <i class="fas fa-file-upload me-2"></i>
+                            Upload Data
+                        </h5>
+                        
+                        <div class="upload-area mb-3" id="dropZone">
+                            <i class="fas fa-cloud-upload-alt fa-3x mb-3"></i>
+                            <h5>Drag & Drop file atau klik untuk upload</h5>
+                            <p class="text-muted">Format: CSV atau Excel (.xlsx, .xls)</p>
+                            <input type="file" id="fileInput" class="d-none" accept=".csv,.xlsx,.xls">
+                        </div>
+
+                        <div class="text-center">
+                            <a href="/template" class="btn btn-outline-primary">
+                                <i class="fas fa-download me-2"></i>
+                                Download Template
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Results Section -->
+                <div id="resultsSection" class="d-none">
+                    <h4 class="mb-4">
+                        <i class="fas fa-chart-bar me-2"></i>
+                        Hasil Analisis
+                    </h4>
+
+                    <div class="row g-4">
+                        <!-- Total Patients -->
+                        <div class="col-md-6">
+                            <div class="card result-card">
+                                <div class="card-body">
+                                    <h6 class="card-subtitle mb-2 text-muted">
+                                        <i class="fas fa-users me-2"></i>
+                                        Total Pasien
+                                    </h6>
+                                    <h2 class="card-title" id="totalPatients">0</h2>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Average LOS -->
+                        <div class="col-md-6">
+                            <div class="card result-card">
+                                <div class="card-body">
+                                    <h6 class="card-subtitle mb-2 text-muted">
+                                        <i class="fas fa-clock me-2"></i>
+                                        Rata-rata LOS
+                                    </h6>
+                                    <h2 class="card-title" id="avgLOS">0</h2>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Severity Distribution -->
+                        <div class="col-12">
+                            <div class="card result-card">
+                                <div class="card-body">
+                                    <h6 class="card-subtitle mb-3 text-muted">
+                                        <i class="fas fa-chart-pie me-2"></i>
+                                        Distribusi Severity
+                                    </h6>
+                                    <div id="severityChart"></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- ICU Risk Distribution -->
+                        <div class="col-12">
+                            <div class="card result-card">
+                                <div class="card-body">
+                                    <h6 class="card-subtitle mb-3 text-muted">
+                                        <i class="fas fa-procedures me-2"></i>
+                                        Distribusi Risiko ICU
+                                    </h6>
+                                    <div id="icuRiskChart"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Loading Modal -->
+    <div class="modal fade" id="loadingModal" tabindex="-1" data-bs-backdrop="static">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-body text-center py-4">
+                    <div class="spinner-border text-primary mb-3" role="status"></div>
+                    <h5 class="mb-0">Analyzing data...</h5>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        // Initialize variables
+        let severityChart = null;
+        let icuRiskChart = null;
+
+        // Setup drag & drop
+        const dropZone = document.getElementById('dropZone');
+        const fileInput = document.getElementById('fileInput');
+
+        dropZone.addEventListener('click', () => fileInput.click());
+
+        dropZone.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            dropZone.style.borderColor = '#0d6efd';
+            dropZone.style.background = '#e9ecef';
+        });
+
+        dropZone.addEventListener('dragleave', (e) => {
+            e.preventDefault();
+            dropZone.style.borderColor = '#ccc';
+            dropZone.style.background = '#f8f9fa';
+        });
+
+        dropZone.addEventListener('drop', (e) => {
+            e.preventDefault();
+            dropZone.style.borderColor = '#ccc';
+            dropZone.style.background = '#f8f9fa';
+            
+            const files = e.dataTransfer.files;
+            if (files.length) {
+                handleFile(files[0]);
+            }
+        });
+
+        fileInput.addEventListener('change', (e) => {
+            if (e.target.files.length) {
+                handleFile(e.target.files[0]);
+            }
+        });
+
+        function handleFile(file) {
+            // Validate file type
+            if (!file.name.match(/\.(csv|xlsx|xls)$/)) {
+                alert('Please upload CSV or Excel file');
+                return;
+            }
+
+            // Show loading
+            const loadingModal = new bootstrap.Modal(document.getElementById('loadingModal'));
+            loadingModal.show();
+
+            // Upload file
+            const formData = new FormData();
+            formData.append('file', file);
+
+            fetch('/upload', {
+                method: 'POST',
+                body: formData
+            })
+            .then(response => response.json())
+            .then(data => {
+                loadingModal.hide();
+                
+                if (data.error) {
+                    alert(data.error);
+                    return;
+                }
+
+                // Show results
+                document.getElementById('resultsSection').classList.remove('d-none');
+                document.getElementById('totalPatients').textContent = data.total_patients;
+                document.getElementById('avgLOS').textContent = data.summary.avg_los.toFixed(1) + ' days';
+
+                // Update charts
+                updateCharts(data.summary);
+            })
+            .catch(error => {
+                loadingModal.hide();
+                alert('Error processing file: ' + error);
+            });
+        }
+
+        function updateCharts(summary) {
+            // Prepare data
+            const severityData = {
+                labels: Object.keys(summary.severity_distribution),
+                datasets: [{
+                    data: Object.values(summary.severity_distribution),
+                    backgroundColor: [
+                        '#dc3545',  // Critical
+                        '#fd7e14',  // High
+                        '#ffc107',  // Medium
+                        '#198754'   // Low
+                    ]
+                }]
+            };
+
+            const icuRiskData = {
+                labels: Object.keys(summary.icu_risk_distribution),
+                datasets: [{
+                    data: Object.values(summary.icu_risk_distribution),
+                    backgroundColor: [
+                        '#dc3545',  // Critical
+                        '#fd7e14',  // High
+                        '#ffc107'   // Medium
+                    ]
+                }]
+            };
+
+            // Destroy existing charts
+            if (severityChart) severityChart.destroy();
+            if (icuRiskChart) icuRiskChart.destroy();
+
+            // Create new charts
+            severityChart = new Chart(document.getElementById('severityChart'), {
+                type: 'doughnut',
+                data: severityData,
+                options: {
+                    responsive: true,
+                    plugins: {
+                        legend: {
+                            position: 'bottom'
+                        }
+                    }
+                }
+            });
+
+            icuRiskChart = new Chart(document.getElementById('icuRiskChart'), {
+                type: 'doughnut',
+                data: icuRiskData,
+                options: {
+                    responsive: true,
+                    plugins: {
+                        legend: {
+                            position: 'bottom'
+                        }
+                    }
+                }
+            });
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,6 @@
+patient_id,assessment_date,medication_adherence,appointment_compliance,lifestyle_changes,support_system,stress_level,motivation_score,behavioral_risk
+P001,2024-01-01,High,Regular,Moderate,Strong,Low,8,Low
+P002,2024-01-01,High,Regular,High,Strong,Low,9,Very Low
+P003,2024-01-02,Low,Irregular,Low,Weak,High,4,High
+P004,2024-01-02,Medium,Regular,Moderate,Moderate,Medium,6,Medium
+P005,2024-01-03,High,Regular,High,Strong,Low,9,Very Low

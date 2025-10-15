@@ -1,0 +1,6 @@
+patient_id,assessment_date,clinical_risk,demographic_risk,environmental_risk,genetic_risk,behavioral_risk,comorbidity_risk,total_risk_score
+P001,2024-01-01,8,7,6,5,4,7,37
+P002,2024-01-01,2,3,2,1,2,1,11
+P003,2024-01-02,9,6,7,4,5,8,39
+P004,2024-01-02,7,5,6,3,4,6,31
+P005,2024-01-03,3,2,2,1,2,2,12

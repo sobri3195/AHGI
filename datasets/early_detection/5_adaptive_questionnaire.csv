@@ -1,0 +1,6 @@
+timestamp,patient_id,question_set,symptom_duration,fever_presence,night_sweats,weight_loss,fatigue_level,contact_history,risk_factors,diagnosis_confirmed
+2024-01-01 08:45:00,P001,Set1,14,Yes,Yes,Severe,High,Yes,Smoking,TB Positive
+2024-01-01 10:00:00,P002,Set1,7,No,No,None,Low,No,None,TB Negative
+2024-01-02 10:45:00,P003,Set2,21,Yes,Yes,Moderate,High,Yes,Diabetes,TB Positive
+2024-01-02 14:30:00,P004,Set2,10,Yes,Yes,Mild,Medium,No,None,TB Positive
+2024-01-03 12:00:00,P005,Set1,5,No,No,None,Low,No,None,TB Negative

@@ -1,0 +1,6 @@
+image_id,patient_id,image_date,image_type,lung_zone,opacity_presence,cavity_presence,infiltrate_pattern,pleural_effusion,lymphadenopathy,diagnosis_confirmed
+XR001,P001,2024-01-01,PA,Upper Right,Yes,Yes,Miliary,No,Yes,TB Positive
+XR002,P002,2024-01-01,Lateral,Lower Left,No,No,Normal,No,No,TB Negative
+XR003,P003,2024-01-02,PA,Both Upper,Yes,Yes,Consolidation,Yes,Yes,TB Positive
+XR004,P004,2024-01-02,PA,Right Middle,Yes,No,Patchy,No,Yes,TB Positive
+XR005,P005,2024-01-03,Lateral,Lower Right,No,No,Normal,No,No,TB Negative
