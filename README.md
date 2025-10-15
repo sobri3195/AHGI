@@ -1,73 +1,102 @@
-# Welcome to your Lovable project
+# AHGI Web Interface
 
-## Project info
+Web interface untuk import dan analisis data pasien menggunakan AHGI (AI Healthcare Guidance & Integration).
 
-**URL**: https://lovable.dev/projects/d7236437-8c53-4471-b158-2c91785a1b28
+## 🚀 Features
 
-## How can I edit this code?
+- 📤 Upload data via drag & drop
+- 📊 Visualisasi hasil analisis
+- 📑 Template Excel untuk format data
+- 🔄 Real-time processing
+- 📈 Interactive charts
 
-There are several ways of editing your application.
+## 📋 Format Data
 
-**Use Lovable**
+Data harus memiliki kolom berikut:
 
-Simply visit the [Lovable Project](https://lovable.dev/projects/d7236437-8c53-4471-b158-2c91785a1b28) and start prompting.
+| Kolom | Format | Deskripsi |
+|-------|--------|-----------|
+| in_date | YYYY-MM-DD | Tanggal masuk RS |
+| out_date | YYYY-MM-DD | Tanggal keluar RS |
+| prov | Text | Provinsi asal pasien |
+| diag | Code;Code | Kode ICD-10 diagnosis |
+| proc | Code;Code | Kode prosedur |
+| out_status | 1/2/4 | Status keluar (1=Hidup, 2=Meninggal, 4=APS) |
+| gender | 1/2 | Jenis kelamin (1=Laki-laki, 2=Perempuan) |
+| birth_weight | Number | Berat lahir (0 jika dewasa) |
+| age_year | Number | Umur dalam tahun |
+| los_day | Number | Lama rawat (hari) |
+| icu_flag | 0/1 | Flag ICU (0=Tidak, 1=Ya) |
+| icu_los | Number | Lama di ICU (hari) |
+| vent_hour | Number | Lama pakai ventilator (jam) |
 
-Changes made via Lovable will be committed automatically to this repo.
+## 🛠️ Installation
 
-**Use your preferred IDE**
-
-If you want to work locally using your own IDE, you can clone this repo and push changes. Pushed changes will also be reflected in Lovable.
-
-The only requirement is having Node.js & npm installed - [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating)
-
-Follow these steps:
-
-```sh
-# Step 1: Clone the repository using the project's Git URL.
-git clone <YOUR_GIT_URL>
-
-# Step 2: Navigate to the project directory.
-cd <YOUR_PROJECT_NAME>
-
-# Step 3: Install the necessary dependencies.
-npm i
-
-# Step 4: Start the development server with auto-reloading and an instant preview.
-npm run dev
+1. Install dependencies:
+```bash
+pip install -r requirements.txt
 ```
 
-**Edit a file directly in GitHub**
+2. Run the app:
+```bash
+python app.py
+```
 
-- Navigate to the desired file(s).
-- Click the "Edit" button (pencil icon) at the top right of the file view.
-- Make your changes and commit the changes.
+3. Open browser:
+```
+http://localhost:5000
+```
 
-**Use GitHub Codespaces**
+## 📊 Output
 
-- Navigate to the main page of your repository.
-- Click on the "Code" button (green button) near the top right.
-- Select the "Codespaces" tab.
-- Click on "New codespace" to launch a new Codespace environment.
-- Edit files directly within the Codespace and commit and push your changes once you're done.
+Hasil analisis mencakup:
+- Total pasien
+- Rata-rata Length of Stay
+- Distribusi severity
+- Distribusi risiko ICU
+- Pasien risiko tinggi
+- Kasus ventilator
 
-## What technologies are used for this project?
+## 💾 File Output
 
-This project is built with:
+- `uploads/analysis_results.json` - Hasil analisis lengkap
+- `uploads/template.xlsx` - Template format data
 
-- Vite
-- TypeScript
-- React
-- shadcn-ui
-- Tailwind CSS
+## 🔧 Development
 
-## How can I deploy this project?
+- Frontend: HTML, Bootstrap 5, Chart.js
+- Backend: Flask, Pandas
+- AI: AHGI Core Modules
 
-Simply open [Lovable](https://lovable.dev/projects/d7236437-8c53-4471-b158-2c91785a1b28) and click on Share -> Publish.
+## 🤝 Integration
 
-## Can I connect a custom domain to my Lovable project?
+Web interface ini terintegrasi dengan AHGI Core yang memiliki 15 modul AI:
+1. Diagnosis Pattern Analysis
+2. Treatment Outcome Prediction
+3. ICU Risk Assessment
+4. Length of Stay Prediction
+5. Ventilator Need Analysis
+6. Patient Demographics Analysis
+7. Geographic Distribution
+8. Treatment Pattern Analysis
+9. Mortality Risk Prediction
+10. Resource Utilization
+11. Complication Risk
+12. Disease Progression
+13. Treatment Response
+14. Patient Flow Analysis
+15. Quality Metrics
 
-Yes, you can!
+## 📝 Notes
 
-To connect a domain, navigate to Project > Settings > Domains and click Connect Domain.
+- File size limit: 16MB
+- Supported formats: CSV, Excel (.xlsx, .xls)
+- Data validation dilakukan sebelum processing
+- Hasil analisis disimpan di server
 
-Read more here: [Setting up a custom domain](https://docs.lovable.dev/features/custom-domain#custom-domain)
+## 🔒 Security
+
+- File validation
+- Secure filename handling
+- Max file size limit
+- Input sanitization
