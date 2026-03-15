@@ -1,25 +1,7 @@
 import { Link, useLocation } from "react-router-dom";
 import { cn } from "@/lib/utils";
-import {
-  LayoutDashboard,
-  Brain,
-  Users,
-  Cpu,
-  MessageSquare,
-  BarChart3,
-  Settings,
-  Activity,
-} from "lucide-react";
-
-const navigation = [
-  { name: "Dashboard", href: "/", icon: LayoutDashboard },
-  { name: "AI Screening Hub", href: "/ai-screening", icon: Brain },
-  { name: "Case Management", href: "/cases", icon: Users },
-  { name: "IoT Devices", href: "/iot-devices", icon: Cpu },
-  { name: "Chatbot & Community", href: "/chatbot", icon: MessageSquare },
-  { name: "Analytics", href: "/analytics", icon: BarChart3 },
-  { name: "Settings", href: "/settings", icon: Settings },
-];
+import { Activity, CheckCircle2 } from "lucide-react";
+import { appModules, moduleReadiness } from "@/data/moduleCatalog";
 
 export function Sidebar() {
   const location = useLocation();
@@ -40,7 +22,7 @@ export function Sidebar() {
 
         {/* Navigation */}
         <nav className="flex-1 space-y-1 px-3 py-4">
-          {navigation.map((item) => {
+          {appModules.map((item) => {
             const isActive = location.pathname === item.href;
             return (
               <Link
@@ -61,12 +43,18 @@ export function Sidebar() {
         </nav>
 
         {/* Footer */}
-        <div className="border-t border-sidebar-border p-4">
+        <div className="space-y-3 border-t border-sidebar-border p-4">
+          <div className="rounded-lg bg-sidebar-accent/60 p-3">
+            <p className="text-xs font-medium text-sidebar-foreground">Module Readiness</p>
+            <div className="mt-1 flex items-center gap-2">
+              <CheckCircle2 className="h-4 w-4 text-green-500" />
+              <p className="text-sm font-semibold text-sidebar-foreground">{moduleReadiness}% stable</p>
+            </div>
+          </div>
+
           <div className="flex items-center gap-3">
             <div className="flex h-8 w-8 items-center justify-center rounded-full bg-sidebar-accent">
-              <span className="text-xs font-semibold text-sidebar-accent-foreground">
-                AD
-              </span>
+              <span className="text-xs font-semibold text-sidebar-accent-foreground">AD</span>
             </div>
             <div className="flex-1">
               <p className="text-sm font-medium text-sidebar-foreground">Admin User</p>
